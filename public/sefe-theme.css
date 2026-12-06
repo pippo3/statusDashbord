@@ -1,0 +1,54 @@
+/* SEFE-inspired design tokens: navy navigation, yellow selection, cool canvas. */
+:root { --ink: #04161e; --muted: #596e73; --line: #d7e0df; --surface: #fff; --canvas: #f4f7f6; --teal: #087d78; --yellow: #ffe329; --blue: #099de0; --red: #b94a43; }
+body { background: var(--canvas); color: var(--ink); font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.45; }
+h1, h2, h3, .brand, .hero-grid .card-label { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; }
+strong, b, code, .runtime-value, .queue-big-number { font-variant-numeric: tabular-nums; }
+.sidebar { color: #fff; background: var(--ink); }
+.brand-mark, .nav-item.active { background: var(--yellow); color: var(--ink); }
+.brand small { color: #c3d3d6; }
+.nav-item { color: #c3d3d6; transition: background .15s, color .15s; }
+.nav-item:hover { background: #19333b; color: #fff; }
+.nav-item.active:hover { background: #f5d719; color: var(--ink); }
+.sidebar-footer { border-color: #3a5158; }
+.sidebar-footer small { color: #b1c8cc; }
+.sidebar-footer .status-dot { background: var(--yellow); }
+.breadcrumb, .page-subtitle, .eyebrow, .muted, .range, .metric-card small, .api-note, footer { color: var(--muted); }
+.demo-badge { border-color: #bdccce; color: #40585f; background: #fff; }
+.card { background: var(--surface); border-color: var(--line); box-shadow: 0 2px 6px #04161e03; }
+.hero-card { background: #e4f6ed; border-color: #c9e6d9; }
+.hero-card p { color: #315a50; }
+.health-icon { background: #13874e; color: #fff; }
+.health-value, .green, .text-link, .table-status.ok { color: #08794c; }
+.health-meta { border-color: #bdddcf; color: #315a50; }
+.card-label { color: var(--muted); }
+.hero-grid .card-label { color: var(--ink); }
+.sparkline i { background: #9cddd3; }
+.sparkline i:nth-last-child(-n+3) { background: var(--teal); }
+.progress { background: #e6ecec; }
+.progress span { background: var(--blue); }
+.trend { color: #08794c; }
+.outline-btn { background: #fff; border-color: #a4b7bc; color: var(--ink); transition: background .15s; }
+.outline-btn:hover { background: #edf5f3; border-color: var(--teal); }
+.card-header select, .log-filters select { background: #fff; border-color: var(--line); color: #344f58; }
+.y-labels, .x-labels, .chart-legend { color: var(--muted); }
+.gridlines i, .chart-legend, .event, .capacity-foot, .queue-footer, .api-section { border-color: #e1e9e7; }
+.chart svg path[stroke] { stroke: #09a791; }
+.legend-line { border-color: #09a791; }
+.legend-line.warn { border-color: #d7a232; }
+.queue-ring { border-color: #a1e8e2; border-top-color: #00a78e; border-right-color: #00a78e; border-bottom-color: #00a78e; }
+.queue-ring small, .queue-footer, .event small, .event time, .capacity-card p, .capacity-foot { color: var(--muted); }
+.teal { background: #00a78e; }.yellow { background: #8cdbd5; }.red { background: #d4dde0; }
+.green-pill, .success { background: #e4f4eb; color: #137447; }
+.info-icon, .info-level { background: #ddf2f4; color: #0a6c7d; }
+.warning, .warning-level { background: #fff3cb; color: #80600b; }
+.error-level { background: #fce7e5; color: #a33e36; }
+.thread-bars i { background: #00a78e; }.thread-bars i.empty { background: #e0e7e8; }
+.api-card { background: #fff; border-color: var(--line); }
+.api-card p, .endpoint-card p { color: var(--muted); }
+.method.get { background: #ddf4ed; color: #08745d; }
+.api-card code, .response-preview code { color: #08745d; }
+.yellow-text { color: #936b09; }.red-text { color: var(--red); }
+.response-preview { background: #f4f8f7; border-color: #dce8e5; }
+.notice-card { background: #eaf5f1; border-color: #cfe4dc; }
+.skip-link { background: var(--yellow); color: var(--ink); }
+.preview-feedback:not(:empty) { position: fixed; right: 24px; bottom: 20px; z-index: 10; max-width: min(440px, calc(100vw - 32px)); padding: 14px 18px; border: 1px solid #c9ded6; border-radius: 8px; background: #fff; box-shadow: 0 6px 24px #04161e15; color: #174e42; }

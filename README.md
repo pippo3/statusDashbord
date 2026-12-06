@@ -28,3 +28,11 @@ Die Laufzeitkonfiguration erfolgt über Umgebungsvariablen. `.env.example` enth�
 - `GET /system`: technische Serverinformationen
 
 Die aufgerufene Inubit-Dokumentation weist außerdem darauf hin, dass je nach Inubit-Version und Endpoint der `Accept`-Header bzw. die JSON-Unterstützung beachtet werden muss.
+
+## Layout und Bedienung
+
+Die SEFE-inspirierte Vorschau bietet fünf Ansichten mit Direktlinks und Browser-Verlauf. Die Navigation bleibt auf kleinen Bildschirmen horizontal scrollbar erreichbar. Tabellen können bei Bedarf innerhalb ihres Bereichs horizontal gescrollt werden.
+
+Monitoring Logs lassen sich nach Logtyp filtern. Die CSV-Schaltflächen exportieren die sichtbaren Demodatensätze. Vorschau aktualisieren bestätigt den lokalen Vorschauzeitpunkt; es werden keine Live-Daten abgefragt. Für nicht vorhandene Demozeiträume sind die Auswahlfelder deaktiviert.
+
+Die Darstellung verwendet lokale Systemschriften und benötigt keine externen Schriftabrufe.

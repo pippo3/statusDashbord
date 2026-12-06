@@ -1,0 +1,62 @@
+.page-view { display: none; }
+.page-view.active { display: block; }
+.page-intro { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 8px 0 0; max-width: 640px; }
+.subpage > .section-heading { align-items: flex-start; margin-top: 0; margin-bottom: 24px; }
+.detail-grid, .queue-detail-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 16px; }
+.queue-detail-grid { grid-template-columns: 1.2fr 1fr; }
+.status-row { display: flex; align-items: center; gap: 12px; margin-top: 23px; }
+.status-row p { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.detail-list { margin-top: 24px; }
+.detail-list div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 12px; }
+.detail-list span { color: var(--muted); }
+.detail-list b { text-align: right; font-weight: 600; }
+.runtime-value { font-size: 31px; font-weight: 700; letter-spacing: -1px; margin: 23px 0; }
+.runtime-value small { font-size: 14px; color: var(--muted); }
+.mini-chart { height: 72px; display: flex; align-items: end; gap: 5px; }
+.mini-chart span { flex: 1; background: #88d9c6; border-radius: 3px 3px 0 0; }
+.muted-copy { font-size: 12px; color: var(--muted); margin: 18px 0 0; }
+.table-card { margin-top: 20px; }
+.table-card table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 12px; text-align: left; }
+.table-card th { color: var(--muted); font-size: 11px; font-weight: 650; padding: 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table-card td { padding: 15px 12px; border-bottom: 1px solid #e8eeee; }
+.table-card tr:last-child td { border-bottom: 0; }
+.table-card td:first-child { font-weight: 600; }
+.table-status { font-size: 11px; white-space: nowrap; }
+.queue-big-number { font-size: 44px; font-weight: 700; margin: 22px 0; }
+.queue-big-number small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.queue-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 24px; }
+.queue-stat-row div { display: grid; gap: 5px; }
+.queue-stat-row b { font-size: 24px; }
+.queue-stat-row span { font-size: 12px; color: var(--muted); }
+.large-bars { margin-top: 35px; }
+.log-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.log-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.log-summary strong { display: block; font-size: 34px; margin: 9px 0; }
+.log-summary small { color: var(--muted); font-size: 12px; }
+.level { font-size: 10px; font-weight: 650; padding: 5px 7px; border-radius: 4px; }
+.api-explorer-list { display: grid; gap: 14px; }
+.endpoint-top { display: flex; gap: 12px; align-items: center; }
+.endpoint-top code { flex: 1; font-size: 14px; overflow-wrap: anywhere; min-width: 0; }
+.endpoint-card p { margin: 16px 0; font-size: 13px; line-height: 1.6; }
+.response-preview { border: 1px solid; border-radius: 6px; padding: 13px; display: grid; gap: 8px; }
+.response-preview span { font-size: 11px; color: var(--muted); }
+.response-preview code { font-size: 12px; overflow-wrap: anywhere; }
+.notice-card { padding: 18px; margin-top: 18px; border: 1px solid; border-radius: 8px; }
+.notice-card p { font-size: 12px; line-height: 1.6; margin: 0; }
+.preview-feedback { min-height: 18px; margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+select:disabled { cursor: default; opacity: .8; }
+@media (max-width: 1150px) { .detail-grid { grid-template-columns: 1fr 1fr; } .big-status { grid-column: span 2; } }
+@media (max-width: 700px) {
+ .detail-grid, .queue-detail-grid { grid-template-columns: 1fr; }
+ .big-status { grid-column: auto; }
+ .subpage > .section-heading { flex-wrap: wrap; }
+ .log-summary { gap: 8px; }
+ .log-summary .card { padding: 12px; }
+ .log-summary .card-label { font-size: 10px; }
+ .log-summary strong { font-size: 26px; }
+ .log-summary small { font-size: 10px; }
+ .table-card table { min-width: 560px; }
+ .detail-list div { font-size: 11px; }
+ .endpoint-top { gap: 8px; }
+ .endpoint-top code { font-size: 12px; }
+}
