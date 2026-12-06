@@ -26,6 +26,7 @@
 - Use Context7 when available to retrieve current framework
   and library documentation.
 - Avoid deprecated APIs and outdated dependencies.
+- write documentation allways in english (US).
 
 ## Testing
 - Use Playwright or Chrome DevTools when available.
