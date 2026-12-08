@@ -1,17 +1,20 @@
 /* Shared layout primitives. The SEFE palette and component skin live in sefe-theme.css. */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; }
 button, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button, select { cursor: pointer; }
 a { color: inherit; }
-button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #099de0; outline-offset: 4px; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .app-shell { min-height: 100vh; display: flex; }
 .sidebar { width: 228px; flex: 0 0 228px; padding: 32px 16px 24px; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
 .brand { display: flex; align-items: center; gap: 12px; margin: 0 10px 40px; }
 .brand-mark { width: 38px; height: 42px; display: grid; place-items: center; font: 800 30px Georgia, serif; border-radius: 7px; }
 .brand strong, .brand small { display: block; }
+.brand > div { min-width: 0; overflow-wrap: anywhere; }
+.brand-mark { flex: 0 0 38px; }
 .brand strong { font-size: 23px; letter-spacing: -.5px; }
 .brand small { font-size: 10px; letter-spacing: 1.8px; margin-top: 3px; }
 .nav-item { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 14px; margin: 5px 0; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 650; }
@@ -31,6 +34,12 @@ h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.3px; margin: 0; }
 .breadcrumb { font-size: 12px; margin: 0 0 12px; }
 .page-subtitle { margin: 0; font-size: 14px; }
 .demo-badge { border: 1px solid; border-radius: 7px; padding: 10px 14px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.preview-status { text-align: right; min-width: 0; }
+.configuration-meta { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+.configuration-meta span { display: block; }
+.api-connection { margin-bottom: 20px; }
+.api-connection code, .api-connection small { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+.api-card code, .endpoint-top code { overflow-wrap: anywhere; min-width: 0; }
 .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 16px; }
 .card { padding: 22px; border: 1px solid; border-radius: 10px; min-width: 0; }
 .card-label { font-size: 12px; font-weight: 650; letter-spacing: .5px; margin-bottom: 14px; }

@@ -5,6 +5,7 @@
   "description": "Konfigurierbares Layout für das Monitoring einer Inubit Process Engine",
   "main": "server.js",
   "scripts": {
+    "test": "node --test",
     "start": "node server.js",
     "dev": "node --watch server.js"
   },

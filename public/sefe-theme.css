@@ -8,12 +8,12 @@ strong, b, code, .runtime-value, .queue-big-number { font-variant-numeric: tabul
 .brand small { color: #c3d3d6; }
 .nav-item { color: #c3d3d6; transition: background .15s, color .15s; }
 .nav-item:hover { background: #19333b; color: #fff; }
-.nav-item.active:hover { background: #f5d719; color: var(--ink); }
+.nav-item.active:hover { background: var(--yellow); color: var(--ink); }
 .sidebar-footer { border-color: #3a5158; }
 .sidebar-footer small { color: #b1c8cc; }
 .sidebar-footer .status-dot { background: var(--yellow); }
 .breadcrumb, .page-subtitle, .eyebrow, .muted, .range, .metric-card small, .api-note, footer { color: var(--muted); }
-.demo-badge { border-color: #bdccce; color: #40585f; background: #fff; }
+.demo-badge { border-color: #bdccce; color: #40585f; background: var(--surface); }
 .card { background: var(--surface); border-color: var(--line); box-shadow: 0 2px 6px #04161e03; }
 .hero-card { background: #e4f6ed; border-color: #c9e6d9; }
 .hero-card p { color: #315a50; }
@@ -27,23 +27,23 @@ strong, b, code, .runtime-value, .queue-big-number { font-variant-numeric: tabul
 .progress { background: #e6ecec; }
 .progress span { background: var(--blue); }
 .trend { color: #08794c; }
-.outline-btn { background: #fff; border-color: #a4b7bc; color: var(--ink); transition: background .15s; }
+.outline-btn { background: var(--surface); border-color: #a4b7bc; color: var(--ink); transition: background .15s; }
 .outline-btn:hover { background: #edf5f3; border-color: var(--teal); }
-.card-header select, .log-filters select { background: #fff; border-color: var(--line); color: #344f58; }
+.card-header select, .log-filters select { background: var(--surface); border-color: var(--line); color: #344f58; }
 .y-labels, .x-labels, .chart-legend { color: var(--muted); }
 .gridlines i, .chart-legend, .event, .capacity-foot, .queue-footer, .api-section { border-color: #e1e9e7; }
-.chart svg path[stroke] { stroke: #09a791; }
-.legend-line { border-color: #09a791; }
+.chart svg path[stroke] { stroke: var(--teal); }
+.legend-line { border-color: var(--teal); }
 .legend-line.warn { border-color: #d7a232; }
-.queue-ring { border-color: #a1e8e2; border-top-color: #00a78e; border-right-color: #00a78e; border-bottom-color: #00a78e; }
+.queue-ring { border-color: #a1e8e2; border-top-color: var(--teal); border-right-color: var(--teal); border-bottom-color: var(--teal); }
 .queue-ring small, .queue-footer, .event small, .event time, .capacity-card p, .capacity-foot { color: var(--muted); }
-.teal { background: #00a78e; }.yellow { background: #8cdbd5; }.red { background: #d4dde0; }
+.teal { background: var(--teal); }.yellow { background: #8cdbd5; }.red { background: #d4dde0; }
 .green-pill, .success { background: #e4f4eb; color: #137447; }
 .info-icon, .info-level { background: #ddf2f4; color: #0a6c7d; }
 .warning, .warning-level { background: #fff3cb; color: #80600b; }
 .error-level { background: #fce7e5; color: #a33e36; }
-.thread-bars i { background: #00a78e; }.thread-bars i.empty { background: #e0e7e8; }
-.api-card { background: #fff; border-color: var(--line); }
+.thread-bars i { background: var(--teal); }.thread-bars i.empty { background: #e0e7e8; }
+.api-card { background: var(--surface); border-color: var(--line); }
 .api-card p, .endpoint-card p { color: var(--muted); }
 .method.get { background: #ddf4ed; color: #08745d; }
 .api-card code, .response-preview code { color: #08745d; }
