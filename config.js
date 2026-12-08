@@ -13,6 +13,11 @@ const schema = {
   'branding.mark': ['text', 'i'],
   'branding.footer': ['text', 'Layout Preview v0.2 · API data will be connected in the next phase'],
   'inubit.baseUrl': ['url', 'https://inubit.example.local:8080/ibis/rest'],
+  'inubit.auth.mode': ['authMode', 'none'],
+  'inubit.auth.userType': ['userType', 'auto'],
+  'inubit.auth.username': ['optionalText', ''],
+  'inubit.auth.passwordEnv': ['envName', 'INUBIT_PASSWORD'],
+  'inubit.auth.tokenEnv': ['envName', 'INUBIT_TOKEN'],
   'api.readyPath': ['endpoint', '/ready'],
   'api.metricsPath': ['endpoint', '/metrics?format=json'],
   'api.logsPath': ['logEndpoint', '/log/{logName}'],
@@ -78,7 +83,11 @@ function parseProperties(source) {
 
 function validate(key, type, raw) {
   const value = raw.trim();
+  if (type === 'optionalText') return value;
   if (!value) invalid(key, 'must not be empty');
+  if (type === 'authMode' && !['none', 'basic', 'token'].includes(value)) invalid(key, 'must be none, basic or token');
+  if (type === 'userType' && !['auto', 'processEngineUser', 'processUser'].includes(value)) invalid(key, 'must be auto, processEngineUser or processUser');
+  if (type === 'envName' && !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(value)) invalid(key, 'must name an environment variable using letters, digits or underscores');
   if (['port', 'pageSize', 'interval'].includes(type)) {
     const maximum = { port: 65535, pageSize: 10000, interval: 86400 }[type];
     if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > maximum) {
@@ -131,7 +140,9 @@ function loadConfig({ filePath, env = process.env } = {}) {
   }
   const overrides = {
     PORT: 'server.port', HOST: 'server.host', INUBIT_INSTANCE_NAME: 'instance.name',
-    INUBIT_BASE_URL: 'inubit.baseUrl', REFRESH_INTERVAL_SECONDS: 'refresh.intervalSeconds'
+    INUBIT_BASE_URL: 'inubit.baseUrl', REFRESH_INTERVAL_SECONDS: 'refresh.intervalSeconds',
+    INUBIT_AUTH_MODE: 'inubit.auth.mode', INUBIT_AUTH_USER_TYPE: 'inubit.auth.userType',
+    INUBIT_USERNAME: 'inubit.auth.username'
   };
   for (const [name, key] of Object.entries(overrides)) {
     if (env[name] !== undefined) properties[key] = env[name];
@@ -141,8 +152,26 @@ function loadConfig({ filePath, env = process.env } = {}) {
   if (values['logs.defaultType'] !== 'all' && !values['logs.types'].includes(values['logs.defaultType'])) invalid('logs.defaultType', 'must be all or included in logs.types');
   if (!values['logs.types'].includes(values['logs.previewType'])) invalid('logs.previewType', 'must be included in logs.types');
   const group = (prefix) => Object.fromEntries(Object.entries(values).filter(([key]) => key.startsWith(`${prefix}.`)).map(([key, value]) => [key.slice(prefix.length + 1), value]));
+  const auth = group('inubit.auth');
+  const secretFromEnvironment = (property) => {
+    const secret = env[values[property]];
+    if (typeof secret !== 'string' || secret.length === 0) invalid(property, 'must reference a nonempty environment variable');
+    return secret;
+  };
+  if (auth.mode !== 'none' && new URL(values['inubit.baseUrl']).protocol !== 'https:') invalid('inubit.baseUrl', 'must use HTTPS when authentication is enabled');
+  if (auth.mode === 'basic') {
+    if (!auth.username || /[:\u0000-\u001f\u007f-\u009f]/.test(auth.username)) invalid('inubit.auth.username', 'must be nonempty and contain no colon or control characters');
+    // Password whitespace is significant. Do not trim or include it in errors.
+    auth.password = secretFromEnvironment('inubit.auth.passwordEnv');
+  }
+  if (auth.mode === 'token') {
+    if (auth.userType === 'processEngineUser') invalid('inubit.auth.userType', 'must be auto or processUser for token authentication');
+    auth.token = secretFromEnvironment('inubit.auth.tokenEnv');
+    if (!/^[a-zA-Z0-9._~+\/-]+=*$/.test(auth.token)) invalid('inubit.auth.tokenEnv', 'must reference a raw Bearer token without a prefix, whitespace or control characters');
+  }
   return {
     server: group('server'),
+    inubit: { baseUrl: values['inubit.baseUrl'], auth },
     browser: {
       instanceName: values['instance.name'], baseUrl: values['inubit.baseUrl'],
       branding: group('branding'), api: group('api'), theme: group('theme'),

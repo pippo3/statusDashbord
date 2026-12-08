@@ -83,6 +83,85 @@ These settings configure the **API preview**, not a live connection. The configu
 
 All API paths must start with a single `/`. Log names allow letters, digits, underscores and hyphens. When reducing `logs.types`, also select a matching `logs.previewType` and `logs.defaultType` (or `all`).
 
+### Server-side INUBIT authentication
+
+Authentication configuration is private to the Node process. It is not included in `/config.js`, browser scripts or API previews. Set the mode and credential references in `dashboard.properties`; provide the actual password or token through the process environment. Literal password/token properties are not supported.
+
+| Property | Default | Meaning |
+| --- | --- | --- |
+| `inubit.auth.mode` | `none` | `none`, `basic` or `token`. |
+| `inubit.auth.userType` | `auto` | `auto` omits `userType`; `processEngineUser` selects INUBIT user management; `processUser` selects external user management. |
+| `inubit.auth.username` | Empty | Required for Basic authentication. Colons and control characters are rejected. |
+| `inubit.auth.passwordEnv` | `INUBIT_PASSWORD` | Name of the environment variable containing the Basic password. |
+| `inubit.auth.tokenEnv` | `INUBIT_TOKEN` | Name of the environment variable containing a raw token, without the `Bearer ` prefix. |
+
+Only the selected mode's secret is required. `none` starts without credentials. Missing/empty required secrets and invalid combinations stop startup with a setting-specific error that does not echo the secret. Passwords retain their exact whitespace. Environment variable names must use letters, digits and underscores and must not start with a digit. Tokens must use Bearer-token characters without whitespace or control characters.
+
+Authenticated targets must use HTTPS. The request builder rejects redirects to avoid forwarding authentication headers to another target. These settings authenticate the dashboard's server to INUBIT; they do not add login or access control for dashboard visitors.
+
+#### Basic authentication for INUBIT user management
+
+```properties
+inubit.baseUrl=https://inubit.example:8080/ibis/rest
+inubit.auth.mode=basic
+inubit.auth.userType=processEngineUser
+inubit.auth.username=monitoring-user
+inubit.auth.passwordEnv=INUBIT_PASSWORD
+```
+
+Set the password in the environment of the process that starts Node. In an interactive PowerShell session, enter it without putting a literal password in shell history:
+
+```powershell
+$credential = Get-Credential -UserName 'monitoring-user' -Message 'Enter the INUBIT monitoring password'
+$env:INUBIT_PASSWORD = $credential.GetNetworkCredential().Password
+npm.cmd start
+```
+
+The username still comes from `inubit.auth.username` (or its environment override); the credential prompt supplies only the password in this example. For a service/container deployment, inject the secret through its environment configuration instead of using an interactive prompt.
+
+Basic mode prepares `Authorization: Basic <base64(username:password)>`. An explicit `processEngineUser` selection is added as a query parameter. Use `auto` when INUBIT should choose user management, or `processUser` for supported endpoints using external credentials.
+
+#### Token authentication for external user management
+
+```properties
+inubit.baseUrl=https://inubit.example:8080/ibis/rest
+inubit.auth.mode=token
+inubit.auth.userType=processUser
+inubit.auth.tokenEnv=INUBIT_TOKEN
+```
+
+Provide a valid raw token through `INUBIT_TOKEN` or the custom variable named by `inubit.auth.tokenEnv`. The server prepares `X-AUTH-TOKEN: Bearer <token>`; it does not use `Authorization: Bearer`. `processEngineUser` is rejected for token mode.
+
+According to the [INUBIT 9.0 authentication documentation](https://docs.virtimo.net/en/inubit-docs/9.0/rest-api/rest-authentication.html), token authentication for external users requires the Process User Server to point to BPC or Keycloak. Configure the shared user base and applicable role assignments in INUBIT. Endpoint support must be checked separately; external-user authentication is not a guarantee of access to every monitoring endpoint.
+
+This implementation accepts an existing token. It does not perform an OAuth login or obtain/refresh tokens automatically. On expiration, supply a replacement token and restart Node. Authentication configuration is loaded once at startup, including referenced environment values.
+
+#### Server request integration
+
+`inubit-request.js` exports `createInubitRequest(config, endpoint, { authenticated = true } = {})`. It returns a built-in `Request` with method `GET`, the configured credentials and `redirect: 'error'`; it does not send anything itself. Use a supported Node.js release with built-in `Request`/`fetch`.
+
+```javascript
+const { loadConfig } = require('./config');
+const { createInubitRequest } = require('./inubit-request');
+
+const config = loadConfig();
+const metricsRequest = createInubitRequest(config, config.browser.api.metricsPath);
+// Set headers such as Accept as required by the specific endpoint.
+metricsRequest.headers.set('Accept', 'application/json');
+
+// The following call belongs in a future live-data integration:
+// const response = await fetch(metricsRequest);
+
+// Build an anonymous request for endpoints that permit it:
+const readyRequest = createInubitRequest(config, config.browser.api.readyPath, {
+  authenticated: false
+});
+```
+
+API-relative paths keep the configured base prefix (`/ibis/rest`, for example). Existing query parameters are preserved. The configured user type replaces any `userType` in the path query; `auto`, `none` and explicit anonymous requests omit it. Anonymous requests omit both authentication headers. Absolute URLs, traversal segments, encoded path separators, double-encoded path segments and fragments are rejected. Raw control characters anywhere in an endpoint and encoded control characters in path segments are rejected; percent-encoded query values remain query data. Never log full configuration objects, prepared requests or authentication headers because they contain credentials.
+
+The dashboard still renders demo data and does not invoke this helper for live monitoring. The properties and helper prepare authentication for that integration. No public credential-bearing proxy endpoint is added.
+
 ### Navigation, preview updates and CSV
 
 | Property | Default | Meaning |
@@ -128,14 +207,19 @@ Precedence is **environment variable > selected properties file > built-in defau
 | `INUBIT_INSTANCE_NAME` | `instance.name` |
 | `INUBIT_BASE_URL` | `inubit.baseUrl` |
 | `REFRESH_INTERVAL_SECONDS` | `refresh.intervalSeconds` |
+| `INUBIT_AUTH_MODE` | `inubit.auth.mode` |
+| `INUBIT_AUTH_USER_TYPE` | `inubit.auth.userType` |
+| `INUBIT_USERNAME` | `inubit.auth.username` |
+
+`INUBIT_PASSWORD` and `INUBIT_TOKEN` are the default secret variable names. They do not override the `passwordEnv`/`tokenEnv` references: if those properties name different variables, set the selected variables instead. Secrets are resolved only for the active authentication mode.
 
 `.env.example` documents these optional overrides. The application does **not** load `.env` files automatically; set variables in your shell or deployment environment. Clear an override to use the properties value again, for example `Remove-Item Env:PORT -ErrorAction SilentlyContinue` in PowerShell. Empty overrides are rejected.
 
-The raw properties file is not served. `/config.js` exposes only browser settings and uses `Cache-Control: no-store`; host and port stay on the server. All branding is rendered as plain text. Browser settings are public: do not put credentials or tokens into them.
+The raw properties file is not served. `/config.js` exposes only browser settings and uses `Cache-Control: no-store`; host, port and the entire `inubit.auth` configuration stay on the server. All branding is rendered as plain text. Browser settings are public: do not put credentials or tokens into branding, URLs, endpoint queries or other public settings.
 
 ## Current scope
 
-The five responsive views contain static sample measurements, server details, events and component versions. These are demo data, not installation settings. Configuring an API address does not turn them into live values. Authentication, API requests, error handling for real engines and monitoring thresholds require a separate live-data integration.
+The five responsive views contain static sample measurements, server details, events and component versions. These are demo data, not installation settings. Configuring an API address or authentication does not turn them into live values. Server-side authentication configuration and request preparation are implemented. Actual API polling, response handling for real engines, OAuth token acquisition/refresh and monitoring thresholds require a separate live-data integration.
 
 ## Verification
 
@@ -143,8 +227,9 @@ The five responsive views contain static sample measurements, server details, ev
 npm.cmd test
 node --check config.js
 node --check server.js
+node --check inubit-request.js
 node --check public/app.js
 git diff --check
 ```
 
-The Node tests cover properties parsing, validation, custom files, environment precedence, shipped defaults and the actual HTTP browser configuration boundary.
+The Node tests cover properties parsing, validation, custom files, environment precedence, shipped defaults, authentication modes and secret resolution, prepared request headers/query parameters, anonymous requests, HTTPS/path checks and the actual HTTP browser configuration boundary. They do not verify credentials against a real INUBIT installation.
